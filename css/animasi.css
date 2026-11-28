@@ -1,0 +1,169 @@
+/* =====================================================================
+   animasi.css — Loading screen + animasi klik & interaksi
+   Warna mengikuti variabel di style.css (--hijau, --emas, dst).
+   ===================================================================== */
+
+/* ---------------- 1. LOADING SCREEN ---------------- */
+.loader {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center; padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(108,197,81,.28), transparent 55%),
+    linear-gradient(160deg, #0b4a35 0%, #0f5c42 55%, #0b4a35 100%);
+  color: #fff; touch-action: none; overflow: hidden;
+  transition: opacity .6s ease .15s, visibility 0s linear .8s;
+  /* Cadangan: bila JS gagal, loader tetap hilang sendiri */
+  animation: loader-failsafe .01s linear 8s forwards;
+}
+@keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* Pola bintang halus di latar */
+.loader::before {
+  content: ""; position: absolute; inset: -50%;
+  background-image:
+    radial-gradient(circle, rgba(242,196,0,.16) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1.5px);
+  background-size: 64px 64px, 32px 32px; background-position: 0 0, 16px 16px;
+  animation: loader-drift 24s linear infinite;
+}
+@keyframes loader-drift { to { transform: translate3d(64px, 64px, 0); } }
+
+.loader-inner {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 1.4rem; width: min(100%, 420px);
+}
+
+/* Logo + cincin berputar */
+.loader-logo { position: relative; width: clamp(130px, 34vw, 176px); aspect-ratio: 1; display: grid; place-items: center; }
+.loader-ring {
+  position: absolute; inset: -14px; border-radius: 34px;
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--emas) 85%, #fff 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: loader-spin 1.5s linear infinite;
+}
+.loader-ring.r2 { inset: -26px; border-radius: 44px; opacity: .45; animation-duration: 2.8s; animation-direction: reverse; }
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+
+.loader-logo img {
+  position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 24px;
+  border: 4px solid var(--emas); background: var(--emas);
+  box-shadow: 0 0 0 0 rgba(242,196,0,.55), 0 18px 40px rgba(0,0,0,.35);
+  animation: loader-logo-in .8s cubic-bezier(.2,.9,.3,1.2) both, loader-pulse 2s ease-in-out .8s infinite;
+}
+@keyframes loader-logo-in { from { opacity: 0; transform: scale(.5) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes loader-pulse {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(242,196,0,.5), 0 18px 40px rgba(0,0,0,.35); }
+  50%      { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(242,196,0,0), 0 22px 46px rgba(0,0,0,.4); }
+}
+
+/* Teks */
+.loader-text { animation: loader-rise .8s ease .35s both; }
+.loader-ar { font-family: var(--font-arab); font-size: clamp(1.2rem, 4.2vw, 1.55rem); line-height: 1.6; color: #fff; margin: 0; }
+.loader-name { font-family: var(--font-teks); font-weight: 700; font-size: clamp(.95rem, 3.4vw, 1.15rem); letter-spacing: .04em; color: var(--emas); margin: .2rem 0 0; }
+@keyframes loader-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Progress bar */
+.loader-bar { width: min(78%, 280px); animation: loader-rise .8s ease .5s both; }
+.loader-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+.loader-fill {
+  height: 100%; width: 100%; border-radius: inherit; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--emas), #fff3a8, var(--emas)); background-size: 200% 100%;
+  transition: transform .35s ease; animation: loader-shine 1.2s linear infinite;
+}
+@keyframes loader-shine { to { background-position: -200% 0; } }
+.loader-status { margin: .6rem 0 0; font-size: .82rem; letter-spacing: .06em; color: rgba(255,255,255,.8); font-variant-numeric: tabular-nums; }
+
+/* Keluar: logo membesar sedikit lalu layar memudar */
+.loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader.is-done .loader-inner { transform: scale(1.12); opacity: 0; transition: transform .6s ease, opacity .45s ease; }
+.loader.is-removed { display: none; }
+
+/* ---------------- 2. RIPPLE SETIAP KLIK ---------------- */
+.click-ripple {
+  position: fixed; z-index: 9998; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  pointer-events: none; border: 2px solid var(--emas); background: rgba(242,196,0,.28);
+  animation: click-ripple .65s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.click-ripple.in-dark { border-color: #fff; background: rgba(255,255,255,.22); }
+@keyframes click-ripple { to { transform: scale(7); opacity: 0; } }
+
+/* ---------------- 3. EFEK TEKAN (klik) ---------------- */
+.btn, .g-item, .arch-card, .vm-card, .video-box, .social a, .wa-float, .lb-nav, .lb-close, .nav-toggle, .brand {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active, .social a:active, .wa-float:active { transform: scale(.94) !important; transition-duration: .08s; }
+.g-item { transition: transform .25s ease, box-shadow .25s ease; }
+.g-item:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(11,74,53,.22); }
+.g-item:active, .g-item.is-pressed { transform: scale(.95); transition-duration: .1s; }
+.g-item.is-picked { animation: g-pick .45s ease; }
+@keyframes g-pick {
+  0%   { box-shadow: 0 0 0 0 rgba(242,196,0,.9); }
+  100% { box-shadow: 0 0 0 22px rgba(242,196,0,0); }
+}
+.arch-card:active, .vm-card:active { transform: scale(.97); }
+.arch-card, .vm-card { transition: transform .25s ease, box-shadow .25s ease; }
+.vm-card:hover { transform: translateX(4px); box-shadow: 0 10px 24px rgba(11,74,53,.12); }
+.play { animation: play-beat 2.2s ease-in-out infinite; }
+@keyframes play-beat { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,196,0,.55); } 50% { box-shadow: 0 0 0 16px rgba(242,196,0,0); } }
+.video-box:active .play { transform: translate(-50%, -50%) scale(.88); }
+.video-box.playing { animation: pop-in .5s ease; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+/* Klik menu → judul bagian yang dituju berdenyut */
+.target-pulse { animation: target-pulse 1s ease; }
+@keyframes target-pulse {
+  0%   { transform: scale(1);    text-shadow: 0 0 0 rgba(242,196,0,0); }
+  35%  { transform: scale(1.05); text-shadow: 0 0 22px rgba(242,196,0,.8); }
+  100% { transform: scale(1);    text-shadow: 0 0 0 rgba(242,196,0,0); }
+}
+.target-pulse { transform-origin: left center; }
+
+/* Menu mobile: tautan muncul bergantian */
+@media (max-width: 1120px) {
+  .nav.open > a { animation: nav-in .4s ease both; }
+  .nav.open > a:nth-child(1) { animation-delay: .03s; } .nav.open > a:nth-child(2) { animation-delay: .07s; }
+  .nav.open > a:nth-child(3) { animation-delay: .11s; } .nav.open > a:nth-child(4) { animation-delay: .15s; }
+  .nav.open > a:nth-child(5) { animation-delay: .19s; } .nav.open > a:nth-child(6) { animation-delay: .23s; }
+  .nav.open > a:nth-child(7) { animation-delay: .27s; } .nav.open > a:nth-child(8) { animation-delay: .31s; }
+}
+@keyframes nav-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+/* ---------------- 4. LIGHTBOX (galeri) ---------------- */
+.lightbox[open] { animation: lb-fade .3s ease both; }
+.lightbox[open]::backdrop { animation: lb-backdrop .3s ease both; }
+.lightbox[open] figure { animation: lb-zoom .45s cubic-bezier(.2,.8,.2,1) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.lightbox.is-closing { animation: lb-fade-out .28s ease forwards; }
+.lightbox.is-closing::backdrop { animation: lb-backdrop-out .28s ease forwards; }
+.lightbox.is-closing figure { animation: lb-zoom-out .28s ease forwards; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-fade-out { to { opacity: 0; } }
+@keyframes lb-backdrop { from { background: rgba(5,25,17,0); backdrop-filter: blur(0); } to { background: rgba(5,25,17,.92); backdrop-filter: blur(4px); } }
+@keyframes lb-backdrop-out { to { background: rgba(5,25,17,0); } }
+@keyframes lb-zoom { from { opacity: 0; transform: scale(.35); } to { opacity: 1; transform: none; } }
+@keyframes lb-zoom-out { to { opacity: 0; transform: scale(.6); } }
+
+.lightbox img.swap-next { animation: lb-next .4s cubic-bezier(.2,.8,.2,1) both; }
+.lightbox img.swap-prev { animation: lb-prev .4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lb-next { from { opacity: 0; transform: translateX(60px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes lb-prev { from { opacity: 0; transform: translateX(-60px) scale(.96); } to { opacity: 1; transform: none; } }
+.lightbox figcaption.swap { animation: cap-in .45s ease .1s both; }
+@keyframes cap-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.lb-nav, .lb-close { transition: background .2s, transform .2s; }
+.lb-nav:active { transform: scale(.88); }
+.lb-close:hover { transform: rotate(90deg) scale(1.1); }
+.lb-close:active { transform: rotate(90deg) scale(.85); }
+
+/* ---------------- 5. MUNCUL SAAT SCROLL ---------------- */
+.js-anim .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.js-anim .reveal.in { opacity: 1; transform: none; }
+/* Setelah muncul, hover tetap bekerja normal */
+.js-anim .reveal.in.g-item, .js-anim .reveal.in.arch-card, .js-anim .reveal.in.vm-card { transition-delay: 0s; transition-duration: .25s; }
+
+/* ---------------- 6. HEMAT GERAK ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .loader::before, .loader-ring, .loader-fill, .play { animation: none !important; }
+  .click-ripple { display: none; }
+  .js-anim .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daarul Mughni Al Maaliki 3</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#0f5c42">
+
+  <!-- Font: Poppins (teks), Fraunces (judul), Amiri (Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="assets/images/logo-dm3.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animasi.css">
+  <link rel="preload" as="image" href="assets/images/logo-dm3.jpeg">
+</head>
+<body>
+
+  <!-- LOADING SCREEN (diatur di css/animasi.css & js/animasi.js) -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Memuat halaman">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-ring r2" aria-hidden="true"></span>
+        <span class="loader-ring" aria-hidden="true"></span>
+        <img src="assets/images/logo-dm3.jpeg" alt="Logo Daarul Mughni Al Maaliki 3" width="176" height="176">
+      </div>
+      <div class="loader-text">
+        <p class="loader-ar" lang="ar" dir="rtl">المعهد العصري دار المغني المالكي ٣</p>
+        <p class="loader-name">DAARUL MUGHNI AL MAALIKI 3</p>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+        <p class="loader-status" id="loaderStatus">Memuat 0%</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <!-- HEADER (diisi otomatis dari js/config.js) -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="brand" href="#beranda" aria-label="Beranda">
+        <img class="logo-square" id="brandLogo" alt="Logo pesantren" width="64" height="64">
+        <span class="brand-text">
+          <span class="brand-ar" id="brandAr" lang="ar" dir="rtl"></span>
+          <span class="brand-top" id="brandTop"></span>
+          <strong class="brand-main" id="brandMain"></strong>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Menu utama"></nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero" id="beranda"></section>
+    <section class="section" id="profil"></section>
+    <section class="section section-tint" id="pendiri"></section>
+    <section class="section section-green" id="pancajiwa"></section>
+    <section class="section" id="kegiatan"></section>
+    <section class="section section-tint" id="fasilitas"></section>
+    <section class="section" id="video"></section>
+    <section class="section section-ppdb" id="ppdb"></section>
+  </main>
+
+  <!-- FOOTER (diisi otomatis) -->
+  <footer class="site-footer" id="footer"></footer>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat WhatsApp admin"></a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Pratinjau foto">
+    <button class="lb-close" id="lbClose" aria-label="Tutup">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Foto sebelumnya">&#8249;</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Foto berikutnya">&#8250;</button>
+  </dialog>
+
+  <noscript><p style="padding:2rem;text-align:center">Aktifkan JavaScript untuk melihat website ini.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/animasi.js"></script>
+</body>
+</html>
